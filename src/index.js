@@ -9,7 +9,9 @@ import cors from 'cors';
 import qrcode from 'qrcode-terminal';
 import open from 'open';
 
-import { DEFAULT_PORT, port, portIsExplicit, runtime, storagePath, openBrowser } from './config.js';
+import { DEFAULT_PORT, port, portIsExplicit, runtime, storagePath, storageSource, savedPath, savedStoragePathMissing, openBrowser } from './config.js';
+import { storageRoot } from './utils/storage.js';
+import { settingsFile } from './services/settings.js';
 import { getLocalIP } from './utils/utils.js';
 import { errorHandler } from './middlewares/error-handler.js';
 import { watchStorage } from './services/events.js';
@@ -36,7 +38,18 @@ app.use(express.json({ limit: '2mb' }));
 app.use(express.static(publicPath));
 
 // Serves files for previews. express.static supports Range requests (video seeking, resumable reads).
-app.use('/storage', express.static(storagePath, { dotfiles: 'allow', index: false, redirect: false }));
+// Rebuilt when the shared folder is changed from the app, so it always serves the current one.
+let storageStatic = null;
+let storageStaticRoot = null;
+
+app.use('/storage', (req, res, next) => {
+    if (storageStaticRoot !== storageRoot) {
+        storageStatic = express.static(storageRoot, { dotfiles: 'allow', index: false, redirect: false });
+        storageStaticRoot = storageRoot;
+    }
+
+    storageStatic(req, res, next);
+});
 
 routes(app);
 
@@ -115,7 +128,12 @@ runtime.port = server.address().port;
 
 const URL = `http://${getLocalIP()}:${runtime.port}`;
 
-console.log(`Storage path: ${path.resolve(storagePath)}`);
+if (savedStoragePathMissing) {
+    console.warn(`The folder chosen last time is not available (${savedPath}), using ${path.resolve(storagePath)} instead.`);
+}
+
+const sourceNote = storageSource === 'saved' ? ` (chosen in the app, saved in ${settingsFile})` : '';
+console.log(`Storage path: ${path.resolve(storagePath)}${sourceNote}`);
 console.log(`Server listening on: ${URL}`);
 
 qrcode.generate(URL, { small: true }, qr => console.log(qr));

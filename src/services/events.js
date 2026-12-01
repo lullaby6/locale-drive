@@ -53,14 +53,23 @@ export function subscribe(req, res) {
     });
 }
 
-/** Watches the storage folder so changes made outside the app (e.g. in the file explorer) show up live. */
+let watcher = null;
+
+/**
+ * Watches the storage folder so changes made outside the app (e.g. in the file explorer) show up
+ * live. Calling it again (after switching folders) replaces the previous watcher.
+ */
 export function watchStorage() {
+    watcher?.close();
+    watcher = null;
+
     try {
-        const watcher = fs.watch(storageRoot, { recursive: true }, notifyChange);
+        watcher = fs.watch(storageRoot, { recursive: true }, notifyChange);
         watcher.on('error', () => {});
     } catch {
         try {
-            fs.watch(storageRoot, notifyChange).on('error', () => {});
+            watcher = fs.watch(storageRoot, notifyChange);
+            watcher.on('error', () => {});
         } catch {
             // Watching is a nice-to-have; changes made through the API still notify clients.
         }

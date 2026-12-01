@@ -3,3 +3,4 @@ locale-drive-frontend/
 storage/
 .gitignore
 screenshots/
+.env

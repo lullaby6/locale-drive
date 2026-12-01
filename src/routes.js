@@ -3,6 +3,9 @@ import express from 'express';
 import { upload } from './middlewares/upload.js';
 
 import {
+    hostOnly,
+    getHostFolders,
+    changeStorage,
     getInfo,
     getStats,
     events,
@@ -27,7 +30,8 @@ export default function routes(app) {
     api.get('/stats', getStats);
     api.get('/events', events);
 
-    api.get('/open', openStoragePath);
+    // Opens a file explorer window on the server computer: pointless (and intrusive) from a phone.
+    api.get('/open', hostOnly, openStoragePath);
 
     api.get('/entries', getEntries);
     api.post('/folder', createFolder);
@@ -41,6 +45,10 @@ export default function routes(app) {
     // Submitted as a native form so the browser handles the download (and big selections fit).
     api.post('/zip', express.urlencoded({ extended: true, limit: '2mb' }), downloadZip);
     api.post('/upload', upload.array('file'), uploadFiles);
+
+    // Only from the computer running the server: they reach outside the shared folder.
+    api.get('/host/folders', hostOnly, getHostFolders);
+    api.put('/host/storage', hostOnly, changeStorage);
 
     api.get('/clipboard', getClipboard);
     api.put('/clipboard', setClipboard);

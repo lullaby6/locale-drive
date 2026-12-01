@@ -22,6 +22,7 @@ Run one command on your computer, scan the QR code with your phone, and every de
 - **Upload progress**: speed, time left and a cancel button for each upload.
 - **Live updates**: changes made from any device, or directly in the folder on the host computer, show up on every open tab without reloading.
 - **Shared clipboard**: paste text or a link on one device and copy it on another.
+- **Change the shared folder from the app**: browse the computer's disk and pick another folder. Only available on the computer running Locale Drive, and remembered for the next start.
 - **Connect with a QR code**, shown both in the terminal and in the app.
 - **Storage info**: number of files and folders, space used, and free disk space.
 - **Resumable downloads and video seeking** through HTTP range requests.
@@ -65,13 +66,15 @@ npx locale-drive /path/to/storage
 
 The server prints its LAN address and a QR code, and opens the app in your browser. Open that address (or scan the QR code) from any device on the same network.
 
-If you don't pass a path, Locale Drive uses `./storage` in the current directory and creates it if needed.
+If you don't pass a path, Locale Drive shares the folder you last chose in the app (with the folder button next to the path, on the computer running it). The first time, or if that folder is no longer available, it uses `./storage` in the current directory and creates it if needed. A path passed on the command line always wins.
+
+The chosen folder is saved in `~/.locale-drive/config.json`.
 
 ### Options
 
 | Option | Alias | Default | Description |
 | --- | --- | --- | --- |
-| `--port` | `-p` | `24680` | Port the server listens on. |
+| `--port` | `-p` | `24680` | Port the server listens on. The `PORT` environment variable works too. |
 | `--max-upload` | `-m` | `0` | Max size per uploaded file, in MB. `0` means no limit. |
 | `--no-open` | | | Don't open the browser on start. |
 | `--help` | | | Show all options. |
@@ -92,6 +95,8 @@ Locale Drive uses port `24680` by default, an uncommon port chosen so it doesn't
 
 - If you don't pass `--port` and `24680` is taken, it tries the next ports (`24681`, `24682`...) and, if needed, any free port. The terminal, the QR code and the app's "Connect another device" dialog always show the port actually in use.
 - If you pass `--port` and that port is taken, it stops with a message instead of silently using another one.
+
+> **Note:** browsing the computer's disk, changing the shared folder and opening it in the file explorer only work on the computer running Locale Drive. Other devices only see the shared folder.
 
 > **Note:** anyone on your network who opens the address can read, upload, move and delete files in the shared folder. Only run it on networks you trust.
 
@@ -119,10 +124,10 @@ npm run dev
 
 `npm run dev` starts both parts with live reload:
 
-- the Express API on port `24680` (restarts when the server code changes), and
-- the Vite dev server for the web app on port `3001`, which forwards `/api` and `/storage` to the API.
+- the Express API on the `PORT` set in `.env` (`24680`), restarting when the server code changes, and
+- the Vite dev server for the web app on the `PORT` set in `locale-drive-frontend/.env` (`3010`), which forwards `/api` and `/storage` to the API (`VITE_API_URL` in that same file).
 
-Open http://localhost:3001 while developing.
+Open http://localhost:3010 while developing. If you change the API port, update `VITE_API_URL` too.
 
 To build the web app into `src/public` (the version that `npm start` and the published package serve):
 

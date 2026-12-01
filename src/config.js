@@ -1,20 +1,24 @@
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
+import fs from "fs";
+
+import { loadSettings } from "./services/settings.js";
+
 export const DEFAULT_PORT = 24680;
 
 const argv = yargs(hideBin(process.argv))
     .command('$0 [storage]', 'Server start', (yargs) => {
         yargs.positional('storage', {
-            describe: 'Storage path',
+            describe: 'Storage path. Without it, the folder last chosen in the app is used',
             type: 'string',
-            default: './storage'
+            defaultDescription: 'last folder chosen in the app, or ./storage',
         })
     })
     .option('port', {
         alias: 'p',
         type: 'number',
-        description: 'Server port. Without it, the next free port is used if the default one is taken',
+        description: 'Server port (also read from the PORT environment variable). Without either, the next free port is used if the default one is taken',
         defaultDescription: String(DEFAULT_PORT),
     })
     .option('max-upload', {
@@ -31,13 +35,30 @@ const argv = yargs(hideBin(process.argv))
     .help()
     .argv;
 
-/** Uncommon on purpose (not 3000, 5173, 8080...) so it rarely clashes with other apps. */
-const port = argv.port ?? DEFAULT_PORT;
+/** The PORT environment variable (set by .env in `npm run dev`, or by the shell). */
+const envPort = process.env.PORT && Number.isInteger(Number(process.env.PORT)) ? Number(process.env.PORT) : undefined;
 
-/** A port passed with --port is used as is: if it's taken the server stops instead of picking another. */
-const portIsExplicit = argv.port !== undefined;
+/** --port, then PORT, then the default. The default is uncommon on purpose (not 3000, 5173, 8080...). */
+const port = argv.port ?? envPort ?? DEFAULT_PORT;
 
-const storagePath = argv.storage;
+/**
+ * A port given with --port or PORT is used as is: if it's taken the server stops instead of
+ * picking another (the dev proxy, for one, expects that exact port).
+ */
+const portIsExplicit = argv.port !== undefined || envPort !== undefined;
+
+/**
+ * Which folder to share, in order: the one passed on the command line, the one last chosen
+ * from the app (saved in ~/.locale-drive/config.json), or ./storage.
+ */
+const savedPath = loadSettings().storagePath;
+
+// A saved folder that's gone (e.g. an unplugged USB drive) is not recreated: fall back to ./storage.
+const savedStoragePathMissing = argv.storage === undefined && Boolean(savedPath) && !fs.existsSync(savedPath);
+const savedStoragePath = savedStoragePathMissing ? undefined : savedPath;
+
+const storagePath = argv.storage ?? savedStoragePath ?? './storage';
+const storageSource = argv.storage !== undefined ? 'command line' : savedStoragePath ? 'saved' : 'default';
 
 const maxUploadBytes = argv.maxUpload > 0 ? Math.floor(argv.maxUpload * 1024 * 1024) : 0;
 
@@ -46,4 +67,4 @@ const openBrowser = argv.open;
 /** Filled in once the server is listening: the port actually in use (it may differ from `port`). */
 const runtime = { port };
 
-export { port, portIsExplicit, runtime, storagePath, maxUploadBytes, openBrowser };
+export { port, portIsExplicit, runtime, storagePath, storageSource, savedPath, savedStoragePathMissing, maxUploadBytes, openBrowser };

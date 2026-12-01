@@ -4,7 +4,10 @@ import open from 'open';
 import { maxUploadBytes, runtime } from './config.js';
 import { asyncHandler } from './utils/async-handler.js';
 import { getLocalIP } from './utils/utils.js';
-import { statExistingDir } from './utils/storage.js';
+import { statExistingDir, storageRoot } from './utils/storage.js';
+import { isHostRequest } from './utils/host.js';
+import { HttpError } from './utils/http-error.js';
+import * as host from './services/host.js';
 import * as files from './services/files.js';
 import * as clipboard from './services/clipboard.js';
 import { subscribe, notifyChange } from './services/events.js';
@@ -21,6 +24,9 @@ const getInfo = (req, res) => {
         // The port actually in use, which may not be the configured one (see start() in index.js).
         url: `http://${getLocalIP()}:${runtime.port}`,
         maxUploadBytes,
+        // Lets the app show host-only tools (changing the shared folder) on the server computer only.
+        isHost: isHostRequest(req),
+        storagePath: storageRoot,
     });
 };
 
@@ -126,7 +132,24 @@ const setClipboard = asyncHandler(async (req, res) => {
     res.json(clipboard.setClipboard(req.body?.text));
 });
 
+/** Blocks host-only routes for every other device on the network. */
+const hostOnly = (req, res, next) => {
+    if (isHostRequest(req)) return next();
+    next(new HttpError(403, 'Only available on the computer running Locale Drive', 'NOT_HOST'));
+};
+
+const getHostFolders = asyncHandler(async (req, res) => {
+    res.json(await host.listFolders(req.query?.path || null));
+});
+
+const changeStorage = asyncHandler(async (req, res) => {
+    res.json(await host.changeStorage(req.body?.path, { create: req.body?.create === true }));
+});
+
 export {
+    hostOnly,
+    getHostFolders,
+    changeStorage,
     getInfo,
     getStats,
     events,

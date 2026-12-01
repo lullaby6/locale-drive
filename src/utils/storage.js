@@ -4,7 +4,15 @@ import fs from 'fs';
 import { storagePath } from '../config.js';
 import { HttpError } from './http-error.js';
 
-export const storageRoot = path.resolve(storagePath);
+/**
+ * Absolute path of the shared folder. A live binding: it changes when the folder is switched
+ * from the app (setStorageRoot), and every module importing it sees the new value.
+ */
+export let storageRoot = path.resolve(storagePath);
+
+export function setStorageRoot(absolutePath) {
+    storageRoot = path.resolve(absolutePath);
+}
 
 const INVALID_NAME_CHARS = /[<>:"/\\|?*\u0000-\u001F]/;
 const RESERVED_NAMES = /^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\..*)?$/i;
