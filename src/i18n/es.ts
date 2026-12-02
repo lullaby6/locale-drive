@@ -4,7 +4,7 @@ const es: Translations = {
 	languageName: "Español",
 
 	meta: {
-		title: "Locale Drive · Tu propio Google Drive en tu red local",
+		title: "Locale Drive · Comparte archivos en tu red local",
 		description:
 			"Comparte y transfiere archivos entre todos los dispositivos de tu Wi-Fi desde el navegador. Sin cuentas, sin nube, sin instalar nada en los demás dispositivos. Gratis y de código abierto.",
 	},
@@ -24,9 +24,9 @@ const es: Translations = {
 
 	hero: {
 		badge: "Gratis y de código abierto · MIT",
-		title: "Un Google Drive para tu red local",
+		title: "Comparte archivos en tu red local",
 		subtitle:
-			"Comparte una carpeta de tu computadora y ábrela desde cualquier celular, tablet o laptop de la misma Wi-Fi. Explora, sube, descarga y organiza archivos desde el navegador: sin cuentas, sin nube y sin instalar nada en los demás dispositivos.",
+			"Pasa archivos entre tu celular, tablet y computadora por tu Wi-Fi, directo desde el navegador. Tu computadora comparte una carpeta y los demás dispositivos la abren para enviar y recibir archivos: sin cables, sin nube, sin cuentas y sin instalar nada en los demás dispositivos.",
 		download: "Descargar para Windows",
 		npm: "Instalar con npm",
 		version: "Versión",
@@ -83,7 +83,7 @@ const es: Translations = {
 		},
 		captions: {
 			list: "Vista de lista con tamaños y fechas, acciones en lote y un resumen del almacenamiento.",
-			grid: "Cuadrícula al estilo Google Drive con miniaturas de imágenes y videos.",
+			grid: "Cuadrícula con miniaturas grandes de imágenes y videos.",
 			preview: "Vistas previas a pantalla completa de imágenes, video, audio, PDFs y texto. Usa ← → para pasar de un archivo a otro.",
 			connect: "Conecta otro dispositivo escaneando un código QR.",
 			mobile: "En celulares se adapta con vista de cuadrícula y una barra de acciones abajo.",
@@ -204,7 +204,7 @@ const es: Translations = {
 			},
 			{
 				q: "¿En qué se diferencia de las apps para enviar archivos?",
-				a: "Las apps para enviar archivos los mandan de un dispositivo a otro, y todos necesitan la app. Locale Drive comparte una carpeta que todos los dispositivos pueden explorar a la vez desde un navegador, como un pequeño Google Drive en tu red local.",
+				a: "Las apps para enviar archivos los mandan de un dispositivo a otro, y todos necesitan la app. Con Locale Drive, una computadora comparte una carpeta y todos los dispositivos la abren a la vez desde un navegador, para enviarle archivos o llevarse archivos de ella.",
 			},
 			{
 				q: "Los demás dispositivos no se pueden conectar. ¿Qué reviso?",

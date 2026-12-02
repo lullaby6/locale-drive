@@ -2,7 +2,7 @@ const en = {
 	languageName: "English",
 
 	meta: {
-		title: "Locale Drive · Your own Google Drive on your local network",
+		title: "Locale Drive · Share files across your local network",
 		description:
 			"Share and transfer files between every device on your Wi-Fi from a browser. No accounts, no cloud, no app on the other devices. Free and open source.",
 	},
@@ -22,9 +22,9 @@ const en = {
 
 	hero: {
 		badge: "Free and open source · MIT",
-		title: "A Google Drive for your local network",
+		title: "Share files across your local network",
 		subtitle:
-			"Share a folder from your computer and open it from any phone, tablet or laptop on the same Wi-Fi. Browse, upload, download and organize files from the browser: no accounts, no cloud, nothing to install on the other devices.",
+			"Move files between your phone, tablet and computer over your Wi-Fi, straight from the browser. Your computer shares a folder and every other device opens it to send and receive files: no cables, no cloud, no accounts, nothing to install on the other devices.",
 		download: "Download for Windows",
 		npm: "Install with npm",
 		version: "Version",
@@ -81,7 +81,7 @@ const en = {
 		},
 		captions: {
 			list: "List layout with sizes and dates, bulk actions and a storage summary.",
-			grid: "Google Drive style grid with image and video thumbnails.",
+			grid: "Grid with large image and video thumbnails.",
 			preview: "Full-screen previews for images, video, audio, PDFs and text. Use ← → to move between files.",
 			connect: "Connect another device by scanning a QR code.",
 			mobile: "On phones it adapts with a grid view and a bottom action bar.",
@@ -202,7 +202,7 @@ const en = {
 			},
 			{
 				q: "How is it different from file-sending apps?",
-				a: "Send-to-device apps push files from one device to another, and every device needs the app. Locale Drive shares a folder that every device can browse at the same time from a browser, like a small Google Drive on your LAN.",
+				a: "Send-to-device apps push files from one device to another, and every device needs the app. With Locale Drive, one computer shares a folder and every device opens it at the same time from a browser, to send files to it or take files from it.",
 			},
 			{
 				q: "Other devices can't connect. What do I check?",
