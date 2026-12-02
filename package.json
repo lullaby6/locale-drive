@@ -1,6 +1,6 @@
 {
   "name": "locale-drive",
-  "version": "2.0.1",
+  "version": "2.1.1",
   "description": "Share files between the devices on your local network, straight from the browser. Built with Express.js and React.",
   "main": "./src/index.js",
   "type": "module",

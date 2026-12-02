@@ -40,7 +40,7 @@ Download it from the [releases](https://github.com/lullaby6/locale-drive/release
 - **Installer** (`Locale Drive_x.x.x_x64-setup.exe`): installs Locale Drive and adds it to the Start menu.
 - **Portable** (`Locale Drive_x.x.x_x64-portable.zip`): unzip it anywhere and open `Locale Drive.exe`.
 
-The app runs from the notification area (next to the clock) and opens Locale Drive in your browser. It includes Node.js, so nothing else is needed. Requires Windows 10 or 11; the first time, allow `node` on private networks when Windows Firewall asks, so other devices can connect. Files are stored in `Documents\Locale Drive`.
+The app runs from the notification area (next to the clock) and opens Locale Drive in your browser. It includes Node.js, so nothing else is needed. Requires Windows 10 or 11; the first time, allow `node` on private networks when Windows Firewall asks, so other devices can connect. It shares `Documents\Locale Drive` until you pick another folder in the app.
 
 ### npm (Windows, macOS and Linux)
 
@@ -76,6 +76,7 @@ The chosen folder is saved in `~/.locale-drive/config.json`.
 | --- | --- | --- | --- |
 | `--port` | `-p` | `24680` | Port the server listens on. The `PORT` environment variable works too. |
 | `--max-upload` | `-m` | `0` | Max size per uploaded file, in MB. `0` means no limit. |
+| `--default-storage` | | `./storage` | Folder shared when no path is given and none was chosen in the app (or that folder is gone). |
 | `--no-open` | | | Don't open the browser on start. |
 | `--help` | | | Show all options. |
 
