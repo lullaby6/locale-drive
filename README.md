@@ -24,6 +24,19 @@ which GitHub Pages serves at https://lullaby6.github.io/locale-drive/.
 
 To preview that build locally (in PowerShell): `$env:ASTRO_BASE="/locale-drive/"; npm run build`.
 
+## Screenshots
+
+The screenshots are taken from the real app. To retake them (after a change in the app):
+
+```bash
+npm run screenshots
+```
+
+It creates a folder with sample files, starts a Locale Drive server sharing it (the checkout in `../locale-drive`
+if there is one, otherwise the latest version from npm; or pass `-- --server <path>`), and saves every view in
+English and Spanish, light and dark, to `src/assets/screenshots/`. It needs Microsoft Edge or Google Chrome.
+The real folder path, LAN address and disk folders are replaced with sample ones, so nothing personal ends up in the images.
+
 ## Where things live
 
 ```

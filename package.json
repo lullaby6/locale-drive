@@ -8,7 +8,8 @@
 		"start": "astro dev",
 		"build": "astro build",
 		"preview": "astro preview",
-		"astro": "astro"
+		"astro": "astro",
+		"screenshots": "node scripts/screenshots.mjs"
 	},
 	"dependencies": {
 		"@astrojs/react": "5.0.7",
@@ -24,6 +25,7 @@
 		"@iconify/utils": "3.1.7",
 		"@types/react": "19.1.10",
 		"@types/react-dom": "19.1.7",
+		"playwright-core": "^1.65.1",
 		"typescript": "~5.8.3",
 		"vite": "^7.3.8"
 	}

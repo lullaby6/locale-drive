@@ -62,7 +62,7 @@ const es: Translations = {
 			},
 			{
 				title: "Escanea el código QR",
-				body: "Haz clic en Conectar otro dispositivo y escanea el código con tu celular, o escribe la dirección que muestra.",
+				body: "El código QR aparece apenas se inicia: escanéalo con tu celular, o escribe la dirección que muestra. Siempre lo tienes a un clic en Conectar otro dispositivo.",
 			},
 			{
 				title: "Comparte archivos",
@@ -76,6 +76,7 @@ const es: Translations = {
 		subtitle: "La misma app en todos los dispositivos, en tema claro u oscuro. Haz clic en una captura para agrandarla.",
 		tabs: {
 			list: "Lista",
+			storage: "Carpeta",
 			grid: "Cuadrícula",
 			preview: "Vista previa",
 			connect: "Conectar",
@@ -83,6 +84,7 @@ const es: Translations = {
 		},
 		captions: {
 			list: "Vista de lista con tamaños y fechas, acciones en lote y un resumen del almacenamiento.",
+			storage: "Elige qué carpeta de la computadora se comparte, directo desde la app.",
 			grid: "Cuadrícula con miniaturas grandes de imágenes y videos.",
 			preview: "Vistas previas a pantalla completa de imágenes, video, audio, PDFs y texto. Usa ← → para pasar de un archivo a otro.",
 			connect: "Conecta otro dispositivo escaneando un código QR.",
@@ -98,6 +100,7 @@ const es: Translations = {
 		title: "Funciones",
 		subtitle: "Todo lo que esperas de un explorador de archivos, en el navegador de cada dispositivo.",
 		items: [
+			{ icon: "tabler:folder-cog", title: "Elige la carpeta compartida", body: "Cambia qué carpeta se comparte desde la app, en la computadora que ejecuta Locale Drive. Se recuerda para el próximo inicio." },
 			{ icon: "tabler:folders", title: "Carpetas y ruta de navegación", body: "Crea carpetas, recórrelas con la ruta de navegación y vuelve atrás con el botón del navegador." },
 			{ icon: "tabler:drag-drop", title: "Arrastrar y soltar", body: "Suelta archivos en cualquier parte para subirlos, o sobre una carpeta. Arrastra elementos a carpetas para moverlos." },
 			{ icon: "tabler:select-all", title: "Selección como en tu explorador", body: "Selección con recuadro, rangos con Shift+clic, casillas, y Ctrl/Cmd para sumar a la selección." },
@@ -111,7 +114,6 @@ const es: Translations = {
 			{ icon: "tabler:qrcode", title: "Conexión con código QR", body: "Se muestra en la terminal y en la app, para que los celulares se conecten en segundos." },
 			{ icon: "tabler:wifi-off", title: "Funciona sin internet", body: "Todo, íconos incluidos, lo sirve tu computadora. Ideal para una red local sin conexión." },
 			{ icon: "tabler:player-play", title: "Descargas reanudables", body: "Las peticiones por rangos permiten reanudar descargas y adelantar videos." },
-			{ icon: "tabler:database", title: "Información del almacenamiento", body: "Cantidad de archivos y carpetas, espacio usado y espacio libre en el disco." },
 			{ icon: "tabler:language", title: "Inglés y español", body: "Se elige según el idioma del dispositivo, y se puede cambiar desde el encabezado." },
 			{ icon: "tabler:moon", title: "Tema claro, oscuro y del dispositivo", body: "Sigue a tu sistema o el tema que elijas." },
 		],
@@ -156,7 +158,8 @@ const es: Translations = {
 			{ title: "Comparte una carpeta", body: "Muestra la dirección en la red local y un código QR, y abre la app en tu navegador." },
 			{ title: "O ejecútalo sin instalar", body: "npx descarga y ejecuta la última versión." },
 		],
-		defaultFolder: "Si no indicas una ruta, Locale Drive usa ./storage en la carpeta actual y la crea si hace falta.",
+		defaultFolder:
+			"Sin una ruta, Locale Drive comparte la última carpeta que elegiste en la app. La primera vez (o si esa carpeta ya no existe) usa ./storage en la carpeta actual. Una ruta en la línea de comandos siempre tiene prioridad.",
 		terminalTitle: "Terminal",
 		optionsTitle: "Opciones",
 		columns: { option: "Opción", alias: "Alias", default: "Por defecto", description: "Descripción" },
@@ -200,7 +203,7 @@ const es: Translations = {
 			},
 			{
 				q: "¿Dónde se guardan mis archivos?",
-				a: "En la carpeta que compartes, en la computadora que ejecuta Locale Drive. La app de escritorio usa Documentos\\Locale Drive; con npm eliges la carpeta. Nada se sube a ninguna nube.",
+				a: "En la carpeta que compartes, en la computadora que ejecuta Locale Drive. Puedes elegir otra desde la app, con el botón de carpeta junto a la ruta (solo en esa computadora). Nada se sube a ninguna nube.",
 			},
 			{
 				q: "¿En qué se diferencia de las apps para enviar archivos?",

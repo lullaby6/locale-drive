@@ -43,11 +43,17 @@ export default function offlineIcons(srcDir: string): Plugin {
 
 			return `export default ${JSON.stringify(subset)};`;
 		},
-		handleHotUpdate({ file, server }) {
-			if (!file.startsWith(srcDir)) return;
+		// Runs once per Vite environment: Astro renders pages on the server and hydrates islands in the
+		// browser, and each keeps its own copy of the icons. Returning the virtual module re-scans the
+		// icons and updates everything that imports it (Icon.tsx), so a newly used icon shows up.
+		hotUpdate({ file, modules }) {
+			if (!path.resolve(file).startsWith(path.resolve(srcDir))) return;
 
-			const module = server.moduleGraph.getModuleById(RESOLVED_ID);
-			if (module) server.moduleGraph.invalidateModule(module);
+			const module = this.environment.moduleGraph.getModuleById(RESOLVED_ID);
+			if (!module) return;
+
+			this.environment.moduleGraph.invalidateModule(module);
+			return [...modules, module];
 		},
 	};
 }

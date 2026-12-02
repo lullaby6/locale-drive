@@ -60,7 +60,7 @@ const en = {
 			},
 			{
 				title: "Scan the QR code",
-				body: "Click Connect another device and scan the code with your phone, or type the address it shows.",
+				body: "The QR code shows up as soon as it starts: scan it with your phone, or type the address it shows. It's always one click away in Connect another device.",
 			},
 			{
 				title: "Share files",
@@ -74,6 +74,7 @@ const en = {
 		subtitle: "The same app on every device, in light or dark theme. Click a screenshot to enlarge it.",
 		tabs: {
 			list: "List",
+			storage: "Shared folder",
 			grid: "Grid",
 			preview: "Preview",
 			connect: "Connect",
@@ -81,6 +82,7 @@ const en = {
 		},
 		captions: {
 			list: "List layout with sizes and dates, bulk actions and a storage summary.",
+			storage: "Pick which folder of the computer is shared, right from the app.",
 			grid: "Grid with large image and video thumbnails.",
 			preview: "Full-screen previews for images, video, audio, PDFs and text. Use ← → to move between files.",
 			connect: "Connect another device by scanning a QR code.",
@@ -96,6 +98,7 @@ const en = {
 		title: "Features",
 		subtitle: "Everything you expect from a file explorer, in the browser of every device.",
 		items: [
+			{ icon: "tabler:folder-cog", title: "Pick the shared folder", body: "Change which folder is shared from the app, on the computer running Locale Drive. It's remembered for the next start." },
 			{ icon: "tabler:folders", title: "Folders and breadcrumbs", body: "Create folders, browse them with breadcrumbs and go back with the browser button." },
 			{ icon: "tabler:drag-drop", title: "Drag and drop", body: "Drop files anywhere to upload them, or onto a folder. Drag items onto folders to move them." },
 			{ icon: "tabler:select-all", title: "Selection like your explorer", body: "Box selection, Shift+click ranges, checkboxes, and Ctrl/Cmd to add to the selection." },
@@ -109,7 +112,6 @@ const en = {
 			{ icon: "tabler:qrcode", title: "Connect with a QR code", body: "Shown in the terminal and in the app, so phones connect in seconds." },
 			{ icon: "tabler:wifi-off", title: "Works without internet", body: "Everything, icons included, is served by your computer. Perfect for an offline LAN." },
 			{ icon: "tabler:player-play", title: "Resumable downloads", body: "HTTP range requests let downloads resume and videos seek." },
-			{ icon: "tabler:database", title: "Storage info", body: "Number of files and folders, space used and free disk space." },
 			{ icon: "tabler:language", title: "English and Spanish", body: "Picked from the device language, and switchable from the header." },
 			{ icon: "tabler:moon", title: "Light, dark and device themes", body: "Follows your system or the theme you pick." },
 		],
@@ -154,7 +156,8 @@ const en = {
 			{ title: "Share a folder", body: "Prints the LAN address and a QR code, and opens the app in your browser." },
 			{ title: "Or run it without installing", body: "npx downloads and runs the latest version." },
 		],
-		defaultFolder: "If you don't pass a path, Locale Drive uses ./storage in the current directory and creates it if needed.",
+		defaultFolder:
+			"Without a path, Locale Drive shares the folder you last picked in the app. The first time (or if that folder is gone) it uses ./storage in the current directory. A path on the command line always wins.",
 		terminalTitle: "Terminal",
 		optionsTitle: "Options",
 		columns: { option: "Option", alias: "Alias", default: "Default", description: "Description" },
@@ -198,7 +201,7 @@ const en = {
 			},
 			{
 				q: "Where are my files stored?",
-				a: "In the folder you share, on the computer running Locale Drive. The desktop app uses Documents\\Locale Drive; with npm you choose the folder. Nothing is uploaded to any cloud.",
+				a: "In the folder you share, on the computer running Locale Drive. You can pick another one from the app, with the folder button next to the path (only on that computer). Nothing is uploaded to any cloud.",
 			},
 			{
 				q: "How is it different from file-sending apps?",
