@@ -1,8 +1,8 @@
 # Locale Drive
 
-A web-based app to share and transfer files across your local network, like a "Google Drive" for your LAN, built with Express.js and React.
+Share files between the devices on your local network, straight from the browser. Built with Express.js and React.
 
-Run one command on your computer, scan the QR code with your phone, and every device on the same Wi-Fi can browse, upload, download and organize the files in that folder. No accounts, no cloud, no install on the other devices: they only need a browser.
+Run Locale Drive on your computer, scan the QR code with your phone, and every device on the same Wi-Fi can send files to a folder of that computer and take files from it: photos from your phone to your PC, a document to a laptop, a video to a tablet. No cables, no accounts, no cloud, no install on the other devices: they only need a browser.
 
 **Website: https://lullaby6.github.io/locale-drive/** (how it works, screenshots and downloads).
 
@@ -14,7 +14,7 @@ Run one command on your computer, scan the QR code with your phone, and every de
   - Drag files and folders onto other folders, or onto a breadcrumb, to move them.
 - **Selection like your file explorer**: click and drag on empty space to select several items with a box, Shift+click to select a range, or use the checkboxes. Ctrl/Cmd/Shift add to the selection.
 - **Keyboard shortcuts**: Ctrl+A, Esc, arrow keys (with Shift to extend the selection), Enter to open, Backspace to go up, Delete, F2 to rename, and more. Press `?` in the app to see the full list.
-- **List and grid layouts**: rows with details, or a Google Drive style grid with thumbnails. Phones start in grid view and desktops in list view, and your choice is remembered.
+- **List and grid layouts**: rows with details, or a grid with large thumbnails. Phones start in grid view and desktops in list view, and your choice is remembered.
 - **Previews**: images, video, audio, PDFs and text/code files open in a full-screen viewer. Use ← → to move between files.
 - **File type icons** and image/video thumbnails.
 - **Bulk actions**: download several files or whole folders as a single `.zip`, or delete them together.
