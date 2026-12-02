@@ -142,7 +142,7 @@ const en = {
 			items: [
 				"Requires Windows 10 or 11. Node.js is included, you don't need to install it.",
 				"The first time it opens, Windows Firewall asks whether node may use the network: allow it on private networks, or other devices won't be able to connect.",
-				"Files are stored in Documents\\Locale Drive.",
+				"It shares Documents\\Locale Drive until you pick another folder in the app, which is remembered.",
 				"Click the tray icon to open the page again. Right click → Exit stops the server.",
 			],
 		},
@@ -164,6 +164,7 @@ const en = {
 		options: [
 			{ option: "--port", alias: "-p", default: "24680", description: "Port the server listens on." },
 			{ option: "--max-upload", alias: "-m", default: "0", description: "Max size per uploaded file, in MB. 0 means no limit." },
+			{ option: "--default-storage", alias: "", default: "./storage", description: "Folder shared when no path is given and none was picked in the app." },
 			{ option: "--no-open", alias: "", default: "", description: "Don't open the browser on start." },
 			{ option: "--help", alias: "", default: "", description: "Show all options." },
 		],

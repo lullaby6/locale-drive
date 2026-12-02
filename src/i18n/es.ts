@@ -144,7 +144,7 @@ const es: Translations = {
 			items: [
 				"Requiere Windows 10 u 11. Incluye Node.js, no hace falta instalarlo.",
 				"La primera vez que se abre, el Firewall de Windows pregunta si node puede usar la red: permítelo en redes privadas, o los demás dispositivos no podrán conectarse.",
-				"Los archivos se guardan en Documentos\\Locale Drive.",
+				"Comparte Documentos\\Locale Drive hasta que elijas otra carpeta en la app, que se recuerda.",
 				"Haz clic en el ícono de la bandeja para volver a abrir la página. Clic derecho → Salir detiene el servidor.",
 			],
 		},
@@ -166,6 +166,7 @@ const es: Translations = {
 		options: [
 			{ option: "--port", alias: "-p", default: "24680", description: "Puerto en el que escucha el servidor." },
 			{ option: "--max-upload", alias: "-m", default: "0", description: "Tamaño máximo por archivo subido, en MB. 0 significa sin límite." },
+			{ option: "--default-storage", alias: "", default: "./storage", description: "Carpeta que se comparte si no indicas una ruta y no elegiste ninguna en la app." },
 			{ option: "--no-open", alias: "", default: "", description: "No abrir el navegador al iniciar." },
 			{ option: "--help", alias: "", default: "", description: "Mostrar todas las opciones." },
 		],
