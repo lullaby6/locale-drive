@@ -1,6 +1,6 @@
 {
   "name": "locale-drive",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "Share files between the devices on your local network, straight from the browser. Built with Express.js and React.",
   "main": "./src/index.js",
   "type": "module",
@@ -9,7 +9,7 @@
     "dev": "concurrently -n api,web -c blue,magenta \"node --env-file-if-exists=.env --watch ./src/index.js --no-open\" \"npm --prefix ./locale-drive-frontend run dev\"",
     "build": "npm --prefix ./locale-drive-frontend run build -- --outDir ../src/public --emptyOutDir",
     "setup": "git submodule update --init && npm install && npm install --prefix ./locale-drive-frontend",
-    "publish": "npm publish --access=public"
+    "release": "npm publish --access=public"
   },
   "keywords": [
     "local",
