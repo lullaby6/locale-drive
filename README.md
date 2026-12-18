@@ -5,7 +5,7 @@ Share files between the devices on your local network, straight from the browser
 Run Locale Drive on your computer, scan the QR code with your phone, and every device on the same Wi-Fi can send files to a folder of that computer and take files from it: photos from your phone to your PC, a document to a laptop, a video to a tablet. No cables, no accounts, no cloud, no install on the other devices: they only need a browser.
 
 **Website: https://lullaby6.github.io/locale-drive/** (how it works, screenshots and downloads).
-
+ 
 ## Features
 
 - **Folders**: create folders, browse them with breadcrumbs, and use the browser back button to go up.
