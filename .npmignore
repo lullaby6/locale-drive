@@ -4,3 +4,5 @@ storage/
 .gitignore
 screenshots/
 .env
+.github/
+.impeccable/
